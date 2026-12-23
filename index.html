@@ -1,458 +1,195 @@
-~~~html
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="TaterzDEV — Building random things.">
-<title>TaterzDEV — Developer & Creator</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaterzDEV</title>
 
-<style>
-:root {
-  --bg: #090909;
-  --card: #141414;
-  --card-hover: #1b1b1b;
-  --orange: #ff841f;
-  --orange-light: #ffad62;
-  --text: #f5f5f5;
-  --muted: #999999;
-  --border: rgba(255,255,255,.08);
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-* {box-sizing:border-box;margin:0;padding:0}
+    html {
+      scroll-behavior: smooth;
+    }
 
-html {scroll-behavior:smooth}
+    body {
+      background: #0b0b0b;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
-}
+    nav {
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222;
+    }
 
-body:before {
-  content:"";
-  position:fixed;
-  width:600px;
-  height:600px;
-  top:-350px;
-  left:25%;
-  background:var(--orange);
-  filter:blur(180px);
-  opacity:.13;
-  pointer-events:none;
-}
+    nav h2 {
+      color: #ff7900;
+    }
 
-.container {
-  width:min(1050px,calc(100% - 40px));
-  margin:auto;
-  position:relative;
-  z-index:1;
-}
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 20px;
+    }
 
-/* NAVIGATION */
+    nav a:hover {
+      color: #ff7900;
+    }
 
-nav {
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--border);
-}
+    header {
+      text-align: center;
+      padding: 100px 20px;
+    }
 
-.logo {
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:-1px;
-  color:white;
-  text-decoration:none;
-}
+    header h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
 
-.logo span {color:var(--orange)}
+    header span {
+      color: #ff7900;
+    }
 
-.links {
-  display:flex;
-  gap:28px;
-}
+    header p {
+      color: #aaa;
+      margin-bottom: 25px;
+    }
 
-.links a {
-  color:var(--muted);
-  font-size:13px;
-  text-decoration:none;
-  transition:.2s;
-}
+    .button {
+      display: inline-block;
+      background: #ff7900;
+      color: #111;
+      padding: 11px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
 
-.links a:hover {color:var(--orange)}
+    section {
+      padding: 55px 8%;
+    }
 
-/* HERO */
+    section h2 {
+      color: #ff7900;
+      margin-bottom: 20px;
+    }
 
-.hero {
-  padding:140px 0 125px;
-  max-width:790px;
-}
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
 
-.tag {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:10px 15px;
-  border:1px solid #ff841f45;
-  background:#ff841f12;
-  border-radius:30px;
-  color:var(--orange-light);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-  margin-bottom:30px;
-}
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      padding: 22px;
+    }
 
-.tag-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--orange);
-  box-shadow:0 0 12px var(--orange);
-}
+    .card h3 {
+      margin-bottom: 8px;
+    }
 
-h1 {
-  font-size:clamp(55px,8vw,90px);
-  line-height:1.03;
-  letter-spacing:-6px;
-  font-weight:900;
-}
+    .card p {
+      color: #aaa;
+    }
 
-.gradient {
-  background:linear-gradient(100deg,#ffb36b,#ff7617);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
+    .skills {
+      color: #ccc;
+    }
 
-.hero p {
-  max-width:520px;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.9;
-  margin-top:25px;
-}
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #222;
+      color: #777;
+    }
 
-.buttons {
-  display:flex;
-  gap:12px;
-  margin-top:32px;
-  flex-wrap:wrap;
-}
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+      }
 
-.btn {
-  display:inline-block;
-  padding:14px 21px;
-  border-radius:9px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:800;
-  transition:.25s;
-}
+      nav a {
+        margin: 0 8px;
+      }
 
-.btn:hover {transform:translateY(-3px)}
-
-.primary {
-  background:var(--orange);
-  color:#111;
-  box-shadow:0 5px 25px #ff841f25;
-}
-
-.primary:hover {background:#ff9a48}
-
-.secondary {
-  background:#ffffff08;
-  border:1px solid var(--border);
-  color:white;
-}
-
-/* SECTIONS */
-
-section {
-  margin-bottom:105px;
-  scroll-margin-top:35px;
-}
-
-.heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:25px;
-}
-
-.heading h2 {
-  font-size:22px;
-  letter-spacing:-.7px;
-}
-
-.heading span {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:1.5px;
-}
-
-/* PROJECTS */
-
-.projects {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:17px;
-}
-
-.project {
-  display:block;
-  position:relative;
-  padding:28px;
-  min-height:185px;
-  background:linear-gradient(145deg,#191919,#111111);
-  border:1px solid var(--border);
-  border-radius:14px;
-  text-decoration:none;
-  transition:.25s;
-  overflow:hidden;
-}
-
-.project:hover {
-  transform:translateY(-5px);
-  border-color:#ff841f80;
-  background:var(--card-hover);
-}
-
-.project-icon {
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  background:#ff841f17;
-  font-size:22px;
-  margin-bottom:23px;
-}
-
-.project h3 {
-  color:white;
-  font-size:16px;
-  margin-bottom:9px;
-}
-
-.project p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  max-width:340px;
-}
-
-.arrow {
-  position:absolute;
-  top:27px;
-  right:27px;
-  color:var(--orange);
-  transition:.2s;
-}
-
-.project:hover .arrow {transform:translate(3px,-3px)}
-
-/* ABOUT */
-
-.about {
-  padding:38px;
-  border:1px solid #ff841f35;
-  border-radius:15px;
-  background:linear-gradient(120deg,#20160f,#151515);
-}
-
-.about h2 {
-  font-size:23px;
-  margin-bottom:15px;
-}
-
-.about p {
-  max-width:650px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-}
-
-/* SKILLS */
-
-.skills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.skill {
-  padding:11px 15px;
-  border:1px solid var(--border);
-  background:#ffffff07;
-  border-radius:8px;
-  color:#cccccc;
-  font-size:12px;
-  transition:.2s;
-}
-
-.skill:hover {
-  border-color:#ff841f70;
-  color:var(--orange-light);
-}
-
-/* FOOTER */
-
-footer {
-  padding:28px 0;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-footer strong {color:var(--orange)}
-
-/* MOBILE */
-
-@media(max-width:650px) {
-  nav {height:72px}
-  .links {gap:14px}
-  .links a {font-size:11px}
-  .hero {padding:105px 0 90px}
-  h1 {letter-spacing:-4px}
-  .projects {grid-template-columns:1fr}
-  .about {padding:26px}
-  footer {flex-direction:column}
-}
-
-@media(max-width:390px) {
-  .container {width:calc(100% - 30px)}
-  .links {gap:10px}
-  .links a {font-size:10px}
-  .logo {font-size:19px}
-}
-
-@media(prefers-reduced-motion:no-preference) {
-  .hero {animation:fadein .8s ease both}
-  @keyframes fadein {
-    from {opacity:0;transform:translateY(18px)}
-    to {opacity:1;transform:translateY(0)}
-  }
-}
-</style>
+      header h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
 
-<nav>
-  <a href="#" class="logo">Taterz<span>DEV.</span></a>
-  <div class="links">
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-    <a href="https://github.com/taterzdev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </div>
-</nav>
+  <nav>
+    <h2>TaterzDEV</h2>
+    <div>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/taterzdev" target="_blank">GitHub</a>
+    </div>
+  </nav>
 
-<header class="hero">
-  <div class="tag">
-    <span class="tag-dot"></span>
-    DEVELOPER & CREATOR
-  </div>
+  <header>
+    <h1>Hey, I'm <span>Taterz.</span></h1>
+    <p>Developer, creator, and Minecraft enthusiast.</p>
+    <a class="button" href="#projects">View My Projects</a>
+  </header>
 
-  <h1>
-    Building<br>
-    <span class="gradient">random things.</span>
-  </h1>
+  <section id="projects">
+    <h2>My Projects</h2>
 
-  <p>
-    Hey, I'm Taterz. I build websites, experiment with code,
-    create Minecraft projects, and turn random ideas into
-    actual things. Welcome to my corner of the internet.
-  </p>
+    <div class="projects">
+      <div class="card">
+        <h3>InfDupeSMP</h3>
+        <p>A Minecraft server focused on building, duping, trading, and PvP.</p>
+      </div>
 
-  <div class="buttons">
-    <a href="#projects" class="btn primary">Explore projects ↗</a>
-    <a href="https://github.com/taterzdev" class="btn secondary" target="_blank" rel="noopener noreferrer">My GitHub</a>
-  </div>
-</header>
+      <div class="card">
+        <h3>Web Projects</h3>
+        <p>Websites and other things I've built.</p>
+      </div>
 
-<section id="projects">
-  <div class="heading">
-    <h2>Featured projects</h2>
-    <span>WHAT I'VE MADE</span>
-  </div>
+      <div class="card">
+        <h3>Tools</h3>
+        <p>Small tools and experiments made for fun.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="projects">
-    <a href="#" class="project">
-      <div class="project-icon">🌐</div>
-      <span class="arrow">↗</span>
-      <h3>Websites</h3>
-      <p>Websites, experiments, and creative things built for the internet.</p>
-    </a>
-
-    <a href="#" class="project">
-      <div class="project-icon">🛠️</div>
-      <span class="arrow">↗</span>
-      <h3>Tools & Utilities</h3>
-      <p>Useful little tools and projects that make everyday tasks easier.</p>
-    </a>
-
-    <a href="#" class="project">
-      <div class="project-icon">🎮</div>
-      <span class="arrow">↗</span>
-      <h3>Games</h3>
-      <p>Game development, experiments, and interactive ideas.</p>
-    </a>
-
-    <a href="#" class="project">
-      <div class="project-icon">💻</div>
-      <span class="arrow">↗</span>
-      <h3>Other creations</h3>
-      <p>A collection of random projects that don't fit anywhere else.</p>
-    </a>
-  </div>
-</section>
-
-<section id="about">
-  <div class="about">
-    <h2>A little about me.</h2>
+  <section id="about">
+    <h2>About Me</h2>
     <p>
-      I'm Taterz, also known as TaterzDEV. I enjoy building things,
-      learning new technologies, experimenting with ideas, and
-      working on projects just because they're interesting.
-      This website is where I share what I create. There's always
-      something new in the works.
+      I'm Taterz, a developer who enjoys creating websites,
+      Minecraft projects, tools, and other random things.
     </p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="heading">
-    <h2>Things I work with</h2>
-    <span>TECH & INTERESTS</span>
-  </div>
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="skills">
+      HTML • CSS • JavaScript • Minecraft Development • Skript
+    </p>
+  </section>
 
-  <div class="skills">
-    <div class="skill">HTML</div>
-    <div class="skill">CSS</div>
-    <div class="skill">JavaScript</div>
-    <div class="skill">Minecraft Development</div>
-    <div class="skill">Web Design</div>
-    <div class="skill">Creative Projects</div>
-  </div>
-</section>
+  <footer>
+    © 2026 TaterzDEV
+  </footer>
 
-<footer>
-  <span>© 2026 <strong>TaterzDEV</strong>. All rights reserved.</span>
-  <span>Built with curiosity. ✦</span>
-</footer>
-
-</div>
 </body>
 </html>
-~~~
+```

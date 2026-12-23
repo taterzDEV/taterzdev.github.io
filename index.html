@@ -1,531 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090f">
-  <meta name="description" content="TaterzDEV — Developer, creator, and builder of random things.">
-  <title>TaterzDEV — Developer & Creator</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --background: #09090f;
-      --surface: #11111b;
-      --surface-hover: #171725;
-      --text: #f5f5fa;
-      --muted: #9292a7;
-      --purple: #a78bfa;
-      --blue: #60a5fa;
-      --border: rgba(255,255,255,.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      width: 550px;
-      height: 550px;
-      top: -300px;
-      left: 30%;
-      background: #7545ff;
-      filter: blur(160px);
-      opacity: .15;
-      pointer-events: none;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .container {
-      width: min(1050px, calc(100% - 44px));
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Navigation */
-
-    nav {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      text-decoration: none;
-    }
-
-    .logo span {
-      background: linear-gradient(100deg, var(--purple), var(--blue));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 13px;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover {
-      color: white;
-    }
-
-    /* Hero */
-
-    .hero {
-      padding: 145px 0 125px;
-      max-width: 790px;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border: 1px solid rgba(167,139,250,.25);
-      background: rgba(167,139,250,.08);
-      color: #c4b5fd;
-      border-radius: 30px;
-      padding: 9px 14px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 30px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      background: #86efac;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #86efac;
-    }
-
-    .hero h1 {
-      font-size: clamp(54px, 8vw, 88px);
-      line-height: 1.03;
-      letter-spacing: -6px;
-      font-weight: 900;
-    }
-
-    .gradient {
-      background: linear-gradient(100deg, #b69aff, #70a9ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 520px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.9;
-      margin-top: 25px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: .25s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .btn-primary {
-      color: white;
-      background: linear-gradient(100deg, #956aff, #608fff);
-      box-shadow: 0 5px 25px rgba(125,95,255,.2);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-      color: white;
-    }
-
-    /* Sections */
-
-    section {
-      margin-bottom: 105px;
-      scroll-margin-top: 35px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    .section-heading h2 {
-      font-size: 22px;
-      letter-spacing: -.8px;
-    }
-
-    .section-heading span {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-    }
-
-    /* Projects */
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
-
-    .project {
-      position: relative;
-      display: block;
-      padding: 27px;
-      min-height: 185px;
-      background: linear-gradient(145deg, #151522, #101019);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      overflow: hidden;
-      transition: .25s;
-    }
-
-    .project:hover {
-      transform: translateY(-5px);
-      border-color: rgba(167,139,250,.5);
-      background: var(--surface-hover);
-    }
-
-    .project-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: rgba(167,139,250,.1);
-      font-size: 20px;
-      margin-bottom: 22px;
-    }
-
-    .project h3 {
-      font-size: 16px;
-      margin-bottom: 9px;
-    }
-
-    .project p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      max-width: 340px;
-    }
-
-    .project-arrow {
-      position: absolute;
-      right: 25px;
-      top: 27px;
-      color: #85859b;
-      transition: .2s;
-    }
-
-    .project:hover .project-arrow {
-      color: white;
-      transform: translate(3px,-3px);
-    }
-
-    /* About */
-
-    .about {
-      padding: 38px;
-      border: 1px solid rgba(167,139,250,.17);
-      border-radius: 15px;
-      background: linear-gradient(120deg, #19152a, #111724);
-    }
-
-    .about h2 {
-      font-size: 23px;
-      margin-bottom: 15px;
-    }
-
-    .about p {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    /* Skills */
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill {
-      padding: 11px 15px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.035);
-      color: #c7c7d8;
-      font-size: 12px;
-      transition: .2s;
-    }
-
-    .skill:hover {
-      border-color: rgba(167,139,250,.4);
-      color: white;
-    }
-
-    /* Footer */
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 27px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    footer strong {
-      color: #b69aff;
-    }
-
-    /* Mobile */
-
-    @media (max-width: 650px) {
-      nav {
-        height: 72px;
-      }
-
-      .nav-links {
-        gap: 15px;
-      }
-
-      .nav-links a {
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 105px 0 90px;
-      }
-
-      .hero h1 {
-        letter-spacing: -4px;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-      }
-
-      .about {
-        padding: 26px;
-      }
-
-      footer {
-        flex-direction: column;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .container {
-        width: calc(100% - 30px);
-      }
-
-      .nav-links {
-        gap: 10px;
-      }
-
-      .nav-links a {
-        font-size: 10px;
-      }
-
-      .logo {
-        font-size: 18px;
-      }
-    }
-
-    /* Entrance animation */
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero {
-        animation: appear .8s ease both;
-      }
-
-      @keyframes appear {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaterzDEV</title>
+<meta name="description" content="TaterzDEV — Building random things.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#090a10;color:#f5f5fa;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;width:550px;height:550px;top:-300px;left:25%;background:#784cff;filter:blur(170px);opacity:.16;pointer-events:none}
+.container{width:min(1050px,calc(100% - 40px));margin:auto;position:relative}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px;color:white;text-decoration:none}
+.logo span{color:#a78bfa}
+.links{display:flex;gap:27px}
+.links a{font-size:13px;color:#9999ad;text-decoration:none;transition:.2s}
+.links a:hover{color:white}
+.hero{padding:140px 0 125px;max-width:780px}
+.tag{display:inline-block;padding:9px 14px;border:1px solid #a78bfa40;background:#a78bfa12;border-radius:30px;color:#c4b5fd;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:28px}
+h1{font-size:clamp(52px,8vw,88px);line-height:1.04;letter-spacing:-5px;font-weight:900}
+.gradient{background:linear-gradient(100deg,#b69aff,#68a5ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:520px;color:#9999ad;font-size:15px;line-height:1.9;margin-top:24px}
+.buttons{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 20px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(100deg,#956aff,#608fff);color:white}
+.secondary{border:1px solid #ffffff20;background:#ffffff08;color:white}
+section{margin-bottom:100px;scroll-margin-top:30px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.heading h2{font-size:22px;letter-spacing:-.7px}
+.heading span{font-size:10px;letter-spacing:1.5px;color:#88889d}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project{display:block;position:relative;padding:27px;background:linear-gradient(145deg,#171725,#101019);border:1px solid #ffffff12;border-radius:14px;text-decoration:none;transition:.25s}
+.project:hover{transform:translateY(-5px);border-color:#a78bfa80}
+.project-icon{font-size:24px;margin-bottom:23px}
+.project h3{font-size:16px;color:white;margin-bottom:9px}
+.project p{font-size:12px;color:#9999ad;line-height:1.8}
+.arrow{position:absolute;right:25px;top:25px;color:#9999ad}
+.about{padding:35px;background:linear-gradient(120deg,#19152a,#111724);border:1px solid #a78bfa30;border-radius:15px}
+.about h2{font-size:23px;margin-bottom:15px}
+.about p{max-width:650px;color:#9999ad;font-size:13px;line-height:2}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:11px 15px;border:1px solid #ffffff15;background:#ffffff07;border-radius:8px;color:#c7c7d8;font-size:12px}
+footer{padding:27px 0;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:15px;color:#88889d;font-size:11px}
+footer strong{color:#b69aff}
+@media(max-width:650px){
+ nav{height:72px}
+ .links{gap:13px}
+ .links a{font-size:11px}
+ .hero{padding:100px 0 85px}
+ h1{letter-spacing:-3px}
+ .projects{grid-template-columns:1fr}
+ .about{padding:25px}
+ footer{flex-direction:column}
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
+<div class="container">
 
-    <nav>
-      <a class="logo" href="#">Taterz<span>DEV.</span></a>
+<nav>
+<a href="#" class="logo">Taterz<span>DEV.</span></a>
+<div class="links">
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="https://github.com/taterzdev" target="_blank">GitHub ↗</a>
+</div>
+</nav>
 
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="https://github.com/taterzdev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-    </nav>
+<header class="hero">
+<div class="tag">✦ DEVELOPER & CREATOR</div>
+<h1>Building<br><span class="gradient">random things.</span></h1>
+<p>Hey, I'm Taterz. I build websites, experiment with code, create Minecraft projects, and turn random ideas into actual things. Welcome to my corner of the internet.</p>
+<div class="buttons">
+<a href="#projects" class="btn primary">Explore projects ↗</a>
+<a href="https://github.com/taterzdev" class="btn secondary" target="_blank">My GitHub</a>
+</div>
+</header>
 
-    <header class="hero">
-      <div class="status">
-        <span class="status-dot"></span>
-        DEVELOPER & CREATOR
-      </div>
+<section id="projects">
+<div class="heading">
+<h2>Featured projects</h2>
+<span>WHAT I'VE MADE</span>
+</div>
+<div class="projects">
+<a href="#" class="project">
+<div class="project-icon">🌐</div><span class="arrow">↗</span>
+<h3>Websites</h3>
+<p>Websites, experiments, and creative things built for the internet.</p>
+</a>
+<a href="#" class="project">
+<div class="project-icon">🛠️</div><span class="arrow">↗</span>
+<h3>Tools & Utilities</h3>
+<p>Useful little tools and projects that make everyday tasks easier.</p>
+</a>
+<a href="#" class="project">
+<div class="project-icon">🎮</div><span class="arrow">↗</span>
+<h3>Games</h3>
+<p>Game development, experiments, and interactive ideas.</p>
+</a>
+<a href="#" class="project">
+<div class="project-icon">💻</div><span class="arrow">↗</span>
+<h3>Other creations</h3>
+<p>A collection of random projects that don't fit anywhere else.</p>
+</a>
+</div>
+</section>
 
-      <h1>
-        Building<br>
-        <span class="gradient">random things.</span>
-      </h1>
+<section id="about">
+<div class="about">
+<h2>A little about me.</h2>
+<p>I'm Taterz, also known as TaterzDEV. I enjoy building things, learning new technologies, experimenting with ideas, and working on projects just because they're interesting. This website is where I share what I create. There's always something new in the works.</p>
+</div>
+</section>
 
-      <p>
-        Hey, I'm Taterz. I build websites, experiment with code,
-        create Minecraft projects, and turn random ideas into
-        actual things. Welcome to my corner of the internet.
-      </p>
+<section>
+<div class="heading">
+<h2>Things I work with</h2>
+<span>TECH & INTERESTS</span>
+</div>
+<div class="skills">
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Minecraft Development</div>
+<div class="skill">Web Design</div>
+<div class="skill">Creative Projects</div>
+</div>
+</section>
 
-      <div class="buttons">
-        <a href="#projects" class="btn btn-primary">Explore my projects ↗</a>
-        <a href="https://github.com/taterzdev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit GitHub</a>
-      </div>
-    </header>
+<footer>
+<span>© 2026 <strong>TaterzDEV</strong>. All rights reserved.</span>
+<span>Built with curiosity. ✦</span>
+</footer>
 
-    <section id="projects">
-      <div class="section-heading">
-        <h2>Featured projects</h2>
-        <span>WHAT I'VE MADE</span>
-      </div>
-
-      <div class="projects">
-
-        <a href="#" class="project">
-          <div class="project-icon">🌐</div>
-          <span class="project-arrow">↗</span>
-          <h3>Websites</h3>
-          <p>Websites, experiments, and creative things built for the internet.</p>
-        </a>
-
-        <a href="#" class="project">
-          <div class="project-icon">🛠️</div>
-          <span class="project-arrow">↗</span>
-          <h3>Tools & Utilities</h3>
-          <p>Useful little tools and projects that make everyday tasks easier.</p>
-        </a>
-
-        <a href="#" class="project">
-          <div class="project-icon">🎮</div>
-          <span class="project-arrow">↗</span>
-          <h3>Games</h3>
-          <p>Game development, experiments, and interactive ideas.</p>
-        </a>
-
-        <a href="#" class="project">
-          <div class="project-icon">💻</div>
-          <span class="project-arrow">↗</span>
-          <h3>Other creations</h3>
-          <p>A collection of random projects that don't fit anywhere else.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="about">
-        <h2>A little about me.</h2>
-        <p>
-          I'm Taterz, also known as TaterzDEV. I enjoy building things,
-          learning new technologies, experimenting with ideas, and
-          working on projects just because they're interesting.
-          This website is where I share what I create. There's always
-          something new in the works.
-        </p>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-heading">
-        <h2>Things I work with</h2>
-        <span>TECH & INTERESTS</span>
-      </div>
-
-      <div class="skills">
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">Minecraft Development</div>
-        <div class="skill">Web Design</div>
-        <div class="skill">Creative Projects</div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 <strong>TaterzDEV</strong>. All rights reserved.</span>
-      <span>Built with curiosity. ✦</span>
-    </footer>
-
-  </div>
+</div>
 </body>
 </html>

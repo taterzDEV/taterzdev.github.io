@@ -1,340 +1,132 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="The personal website of TaterzDEV.">
-  <title>TaterzDEV</title>
-
+  <title>Your Minecraft Server's Stats</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #1d2a1f;
+      --muted: #5b6b5e;
+      --accent: #2f7d3b;
+      --accent-dark: #245f2d;
+      --border: #e1e8df;
     }
-
-    html {
-      scroll-behavior: smooth;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111612;
+        --card: #1a211b;
+        --text: #e8efe8;
+        --muted: #9fb0a2;
+        --accent: #3f9a4d;
+        --accent-dark: #347f40;
+        --border: #2a352c;
+      }
     }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      background: #080808;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      top: -250px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #ff7900;
-      opacity: 0.10;
-      filter: blur(150px);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .navbar {
-      width: 100%;
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #222;
-      background: rgba(8, 8, 8, 0.8);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: #ff7900;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      color: #aaa;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #ff7900;
-    }
-
-    .hero {
-      min-height: 75vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 24px 48px;
       text-align: center;
-      padding: 80px 20px;
-      animation: appear 1s ease both;
     }
-
-    .hero-tag {
-      color: #ff7900;
-      border: 1px solid #713700;
-      background: rgba(255, 121, 0, 0.08);
-      padding: 9px 18px;
-      border-radius: 30px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 28px;
-    }
-
-    .hero h1 {
-      font-size: clamp(45px, 8vw, 85px);
-      font-weight: 900;
-      letter-spacing: -3px;
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
       margin-bottom: 20px;
     }
-
-    .hero h1 span {
-      color: #ff7900;
-      text-shadow: 0 0 35px rgba(255, 121, 0, 0.4);
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
-
-    .hero p {
-      color: #999;
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 500px;
+    .intro {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin: 0 auto 32px;
     }
-
-    .hero-button {
+    .button {
       display: inline-block;
-      margin-top: 35px;
-      padding: 14px 27px;
-      border-radius: 8px;
-      background: #ff7900;
-      color: #080808;
-      font-weight: bold;
-      transition: 0.25s;
-    }
-
-    .hero-button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 30px rgba(255, 121, 0, 0.4);
-    }
-
-    .section {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 60px 25px 100px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading h2 {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading h2 span {
-      color: #ff7900;
-    }
-
-    .section-heading p {
-      color: #888;
-      font-size: 14px;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .link-card {
-      background: #111;
-      border: 1px solid #252525;
-      border-radius: 13px;
-      padding: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: 0.25s;
-    }
-
-    .link-card:hover {
-      border-color: #ff7900;
-      transform: translateY(-5px);
-      box-shadow: 0 8px 35px rgba(255, 121, 0, 0.09);
-    }
-
-    .link-card h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    .link-card p {
-      color: #777;
-      font-size: 13px;
-    }
-
-    .link-icon {
-      width: 42px;
-      height: 42px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 32px;
       border-radius: 10px;
-      background: rgba(255, 121, 0, 0.12);
-      color: #ff7900;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .cards {
       display: grid;
-      place-items: center;
-      font-size: 21px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 72px;
+      text-align: left;
     }
-
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
     footer {
-      border-top: 1px solid #222;
-      padding: 28px 20px;
       text-align: center;
-      color: #666;
-      font-size: 13px;
-    }
-
-    footer span {
-      color: #ff7900;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .navbar {
-        padding: 20px 6%;
-      }
-
-      .nav-links {
-        gap: 15px;
-        font-size: 12px;
-      }
-
-      .logo {
-        font-size: 19px;
-      }
-
-      .links-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
-
 <body>
-
-  <nav class="navbar">
-    <a href="#" class="logo">TATERZ<span>DEV</span></a>
-
-    <div class="nav-links">
-      <a href="#">Home</a>
-      <a href="#links">Links</a>
-      <a href="https://github.com/taterzdev" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-tag">WELCOME TO MY WEBSITE</div>
-
-    <h1>Welcome to <span>TaterzDEV.</span></h1>
-
-    <p>
-      My corner of the internet.
-      Find my links and other places around the web.
-    </p>
-
-    <a href="#links" class="hero-button">Explore Links &nbsp; →</a>
-  </header>
-
   <main>
-    <section class="section" id="links">
-      <div class="section-heading">
-        <h2>My <span>Links</span></h2>
-        <p>Find me around the internet.</p>
+    <span class="badge">A nonprofit project</span>
+    <h1>Your Minecraft Server's Stats</h1>
+    <p class="intro">A simple way to see what's happening on your server.</p>
+
+    <!-- PUT YOUR LINK HERE: replace the # below with your URL -->
+    <a class="button" href="#">Get Started</a>
+
+    <section class="cards">
+      <div class="card">
+        <h2>Player activity</h2>
+        <p>See who's been playing and when your server is busiest.</p>
       </div>
-
-      <div class="links-grid">
-
-        <a class="link-card" href="https://ixlprep.blogspot.com/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h3>PR0XY LIST 1</h3>
-            <p>Visit website</p>
-          </div>
-          <div class="link-icon">↗</div>
-        </a>
-
-        <a class="link-card" href="https://quiz-let.blogspot.com/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h3>PR0XY LIST 2</h3>
-            <p>Visit website</p>
-          </div>
-          <div class="link-icon">↗</div>
-        </a>
-
-        <a class="link-card" href="https://sites.google.com/view/player-nation" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h3>PR0XY LIST 3</h3>
-            <p>Visit website</p>
-          </div>
-          <div class="link-icon">↗</div>
-        </a>
-
-        <a class="link-card" href="https://ixlexams.blogspot.com/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h3>PR0XY LIST 4</h3>
-            <p>Visit website</p>
-          </div>
-          <div class="link-icon">↗</div>
-        </a>
-
+      <div class="card">
+        <h2>Server health</h2>
+        <p>Keep an eye on uptime and performance.</p>
+      </div>
+      <div class="card">
+        <h2>Community first</h2>
+        <p>Built as a nonprofit project for server owners and players.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 <span>TaterzDEV</span>. All rights reserved.
+    Your Minecraft Server's Stats · Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
   </footer>
-
 </body>
 </html>
-```
